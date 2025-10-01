@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RonJa Loan Application</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #3b82f6, #60a5fa); /* Blue gradient */
+      padding: 30px;
+    }
+    .container {
+      max-width: 750px;
+      margin: auto;
+      background: #fff;
+      padding: 35px;
+      border-radius: 14px;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.25);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 28px;
+      color: #000; /* Black title */
+      font-size: 34px;
+      font-weight: bold;
+    }
+    h3 {
+      margin-top: 25px;
+      color: #333;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+      color: #333;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    textarea {
+      resize: vertical;
+    }
+    button {
+      margin-top: 28px;
+      padding: 16px;
+      width: 100%;
+      background: linear-gradient(90deg, #2563eb, #1e40af);
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+    button:disabled {
+      background: #bbb;
+      cursor: not-allowed;
+      transform: none;
+    }
+    button:hover:enabled {
+      background: linear-gradient(90deg, #1e40af, #2563eb);
+      transform: scale(1.03);
+    }
+    .calculation {
+      margin-top: 12px;
+      font-weight: bold;
+      color: #c0392b;
+    }
+    .hidden {
+      display: none;
+    }
+    .acknowledgment {
+      margin-top: 20px;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background: #f9f9f9;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .success-message {
+      text-align: center;
+      margin-top: 30px;
+      padding: 20px;
+      background: #e6fffa;
+      border: 1px solid #38b2ac;
+      border-radius: 8px;
+      color: #065f46;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .success-message a {
+      display: block;
+      margin-top: 15px;
+      font-size: 16px;
+      text-decoration: none;
+      color: #1d4ed8;
+      font-weight: bold;
+    }
+    .success-message a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>RonJa Loan Application</h1> 
+    <form id="loanForm" action="#" method="POST">
+      <!-- Personal Info -->
+      <label for="first_name">First Name *</label>
+      <input type="text" name="first_name" required>
+
+      <label for="last_name">Last Name *</label>
+      <input type="text" name="last_name" required>
+
+      <label for="email">Email Address *</label>
+      <input type="email" name="_replyto" required>
+
+      <label for="phone">Phone Number *</label>
+      <input type="tel" name="phone" required>
+
+      <label for="id_number">ID Number *</label>
+      <input type="text" name="id_number" required>
+
+      <!-- Next of Kin -->
+      <h3>Next of Kin</h3>
+      <label for="next_of_kin_relationship">Relationship *</label>
+      <select name="next_of_kin_relationship" id="next_of_kin_relationship" required>
+        <option value="">--Select--</option>
+        <option>Father</option>
+        <option>Mother</option>
+        <option>Brother</option>
+        <option>Spouse</option>
+        <option>Child</option>
+        <option>Other</option>
+      </select>
+
+      <!-- Child -->
+      <div id="nok_child_box" class="hidden">
+        <label>Child's Name *</label>
+        <input type="text" name="next_of_kin_child_name">
+      </div>
+
+      <!-- Parent/Spouse/Brother -->
+      <div id="nok_parent_box" class="hidden">
+        <label>Full Name *</label>
+        <input type="text" name="next_of_kin_name">
+        <label>Active Number *</label>
+        <input type="tel" name="next_of_kin_number">
+      </div>
+
+      <!-- Other -->
+      <div id="nok_other_box" class="hidden">
+        <label>Please specify relationship *</label>
+        <input type="text" name="next_of_kin_other_relationship">
+        <label>Full Name *</label>
+        <input type="text" name="next_of_kin_other_name">
+        <label>Active Number *</label>
+        <input type="tel" name="next_of_kin_other_number">
+      </div>
+
+      <!-- Guarantors -->
+      <h3>Guarantors / Referrals</h3>
+
+      <!-- Referral 1 -->
+      <label>Referral 1 Name *</label>
+      <input type="text" name="referral1_name" required>
+
+      <label>Referral 1 Phone *</label>
+      <input type="tel" name="referral1_phone" required>
+
+      <label>Referral 1 Relationship *</label>
+      <select name="referral1_relationship" id="ref1_rel" required>
+        <option value="">--Select--</option>
+        <option>Mother</option>
+        <option>Father</option>
+        <option>Brother</option>
+        <option>Sister</option>
+        <option>Colleague</option>
+        <option>Other</option>
+      </select>
+
+      <div id="ref1_other_box" class="hidden">
+        <label>Please specify relationship *</label>
+        <input type="text" name="referral1_other">
+      </div>
+
+      <!-- Referral 2 -->
+      <label>Referral 2 Name *</label>
+      <input type="text" name="referral2_name" required>
+
+      <label>Referral 2 Phone *</label>
+      <input type="tel" name="referral2_phone" required>
+
+      <label>Referral 2 Relationship *</label>
+      <select name="referral2_relationship" id="ref2_rel" required>
+        <option value="">--Select--</option>
+        <option>Mother</option>
+        <option>Father</option>
+        <option>Brother</option>
+        <option>Sister</option>
+        <option>Colleague</option>
+        <option>Other</option>
+      </select>
+
+      <div id="ref2_other_box" class="hidden">
+        <label>Please specify relationship *</label>
+        <input type="text" name="referral2_other">
+      </div>
+
+      <!-- Loan Details -->
+      <h3>Loan Details</h3>
+      <label for="loan_amount">Loan Amount (KES) *</label>
+      <input type="number" id="loan_amount" name="loan_amount" required>
+
+      <label for="loan_term">Loan Term (Months) *</label>
+      <input type="number" id="loan_term" name="loan_term" required>
+
+      <div class="calculation" id="repayment_result">Total repayment: KES 0.00</div>
+
+      <label for="loan_purpose">Loan Purpose / Message *</label>
+      <textarea name="loan_purpose" rows="4" required></textarea>
+
+      <label for="company_name">Company Name *</label>
+      <input type="text" name="company_name" required>
+
+      <label for="signature">Signature (Type Full Name) *</label>
+      <input type="text" name="signature" required>
+
+      <!-- Acknowledgment -->
+      <div class="acknowledgment">
+        <label>
+          <input type="checkbox" id="acknowledge" required>
+          I agree to the <strong>terms and conditions</strong> of this loan with an interest of <strong>25%</strong>.  
+          I will pay on my payday. If I fail to pay, I give my consent for the owner to call my guarantors  
+          and also seek assistance from the HR department at my organization.
+        </label>
+      </div>
+
+      <button type="submit" id="submitBtn" disabled>Submit Application</button>
+    </form>
+
+    <!-- Success message (hidden initially) -->
+    <div id="successMessage" class="success-message hidden">
+      <p>Thank you for your application<br>
+      Your loan is under review. This may take up to 15 minutes.</p>
+      <a href="">← Submit another application</a>
+    </div>
+  </div>
+
+  <script>
+    // Repayment Calculation
+    const loanAmountInput = document.getElementById('loan_amount');
+    const loanTermInput = document.getElementById('loan_term');
+    const resultDiv = document.getElementById('repayment_result');
+
+    function updateRepayment() {
+      const amt = parseFloat(loanAmountInput?.value);
+      const term = parseInt(loanTermInput?.value);
+
+      if (!isNaN(amt) && amt > 0 && !isNaN(term) && term > 0) {
+        const interest = amt * 0.25;
+        const total = amt + interest;
+        resultDiv.textContent = `Total repayment: KES ${total.toFixed(2)} (incl. 25% interest)`;
+      } else {
+        resultDiv.textContent = 'Total repayment: KES 0.00';
+      }
+    }
+    loanAmountInput.addEventListener('input', updateRepayment);
+    loanTermInput.addEventListener('input', updateRepayment);
+
+    // Relationship "Other" toggle for guarantors
+    function handleOther(selectId, boxId) {
+      const select = document.getElementById(selectId);
+      const box = document.getElementById(boxId);
+
+      select.addEventListener('change', () => {
+        if (select.value === "Other") {
+          box.classList.remove('hidden');
+          box.querySelector('input').setAttribute('required', 'true');
+        } else {
+          box.classList.add('hidden');
+          box.querySelector('input').removeAttribute('required');
+        }
+      });
+    }
+    handleOther("ref1_rel", "ref1_other_box");
+    handleOther("ref2_rel", "ref2_other_box");
+
+    // Next of Kin dynamic logic
+    const nokRel = document.getElementById("next_of_kin_relationship");
+    const nokChildBox = document.getElementById("nok_child_box");
+    const nokParentBox = document.getElementById("nok_parent_box");
+    const nokOtherBox = document.getElementById("nok_other_box");
+
+    nokRel.addEventListener("change", () => {
+      nokChildBox.classList.add("hidden");
+      nokParentBox.classList.add("hidden");
+      nokOtherBox.classList.add("hidden");
+
+      nokChildBox.querySelectorAll("input").forEach(inp => inp.removeAttribute("required"));
+      nokParentBox.querySelectorAll("input").forEach(inp => inp.removeAttribute("required"));
+      nokOtherBox.querySelectorAll("input").forEach(inp => inp.removeAttribute("required"));
+
+      if (nokRel.value === "Child") {
+        nokChildBox.classList.remove("hidden");
+        nokChildBox.querySelector("input").setAttribute("required", "true");
+      } else if (["Father", "Mother", "Brother", "Spouse"].includes(nokRel.value)) {
+        nokParentBox.classList.remove("hidden");
+        nokParentBox.querySelectorAll("input").forEach(inp => inp.setAttribute("required", "true"));
+      } else if (nokRel.value === "Other") {
+        nokOtherBox.classList.remove("hidden");
+        nokOtherBox.querySelectorAll("input").forEach(inp => inp.setAttribute("required", "true"));
+      }
+    });
+
+    // Enable Submit only if acknowledgment checked
+    const acknowledgeCheckbox = document.getElementById("acknowledge");
+    const submitBtn = document.getElementById("submitBtn");
+
+    acknowledgeCheckbox.addEventListener("change", () => {
+      submitBtn.disabled = !acknowledgeCheckbox.checked;
+    });
+
+    // Show success message after submit
+    const form = document.getElementById("loanForm");
+    const successMessage = document.getElementById("successMessage");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault(); // prevent real submission
+      form.classList.add("hidden");
+      successMessage.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
